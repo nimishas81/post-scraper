@@ -6,6 +6,12 @@ likes, replies, reposts and a link to each post.
 It runs on your own computer, in a browser window you log in to yourself. Your
 posts and your login stay on your machine.
 
+![A run in the terminal](docs/run.png)
+
+![The saved spreadsheet](docs/spreadsheet.png)
+
+The screenshots use a made-up account.
+
 ---
 
 ## How it works
@@ -34,6 +40,9 @@ python3 -m playwright install chromium
 ---
 
 ## Use
+
+Run the line for the site you want. Each one works on its own, so you don't need
+accounts on the others.
 
 ```bash
 python3 scrape.py threads  --handle yourname
