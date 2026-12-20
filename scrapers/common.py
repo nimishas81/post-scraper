@@ -53,18 +53,26 @@ def wait_for_login(page, is_logged_in, site: str, timeout_s: int = 300) -> bool:
 
 # ── store ────────────────────────────────────────────────────────────────────
 
+def _n(v):
+    try:
+        f = float(v or 0)
+        return int(f) if f == f else 0  # NaN -> 0
+    except (TypeError, ValueError):
+        return 0
+
+
 def make_post(platform, pid, ts, text, url, likes=0, replies=0, reposts=0) -> dict:
     dt = datetime.fromtimestamp(ts, tz=timezone.utc) if ts else None
     return {
         "platform": platform,
         "id": str(pid),
         "date": dt.strftime("%Y-%m-%d %H:%M") if dt else "",
-        "ts": int(ts or 0),
+        "ts": _n(ts),
         "text": (text or "").strip(),
         "url": url or "",
-        "likes": int(likes or 0),
-        "replies": int(replies or 0),
-        "reposts": int(reposts or 0),
+        "likes": _n(likes),
+        "replies": _n(replies),
+        "reposts": _n(reposts),
     }
 
 
